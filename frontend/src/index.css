@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-slate-200;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-900 antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(125, 211, 252, 0.35), transparent 22%),
+      radial-gradient(circle at top right, rgba(147, 197, 253, 0.2), transparent 22%),
+      linear-gradient(180deg, #f8fbff 0%, #eff5fb 100%);
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  #app {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .app-card {
+    @apply rounded-[28px] border border-white/70 bg-white/80 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.28)] backdrop-blur-xl;
+  }
+
+  .app-card-dark {
+    @apply rounded-[28px] border border-white/10 bg-slate-950/95 shadow-[0_28px_90px_-36px_rgba(2,6,23,0.65)] backdrop-blur-xl;
+  }
+
+  .app-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 shadow-sm;
+  }
+
+  .app-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500;
+  }
+
+  .app-grid-mask {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at center, black, transparent 78%);
+  }
+}
